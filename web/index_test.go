@@ -89,6 +89,9 @@ func TestBasePrefixInLinks(t *testing.T) {
 			if strings.Contains(output, "https://test.invalid") || strings.Contains(output, "unexpected script") {
 				t.Error("rendered base includes active imprint markup")
 			}
+			if strings.Contains(output, localizer.T("version_info")) {
+				t.Error("rendered base includes the public version label")
+			}
 		})
 	}
 }
