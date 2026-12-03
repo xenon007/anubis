@@ -38,9 +38,17 @@ templ base(title string, body templ.Component, impressum *config.Impressum, hone
 				<footer>
 					<div class="centered-div">
 						<p>
-							{ localizer.T("protected_by") } @dialogLink("anubis-info", "Anubis") { localizer.T("protected_from") } @dialogLink("anubis-info", "Techaro") { "." } { localizer.T("made_with") }.
+							{ localizer.T("protected_by") }
+							{ " " }
+							@dialogLink("anubis-info", "Anubis")
+							{ " " }
+							{ localizer.T("protected_from") }
+							{ " " }
+							@dialogLink("anubis-info", "Techaro")
+							{ " · " }
+							{ localizer.T("made_with") }.
 						</p>
-						<p>{ localizer.T("mascot_design") } @dialogLink("anubis-info", "Xenon007") { "." }</p>
+						<p>{ localizer.T("mascot_design") } { " " } @dialogLink("anubis-info", "Xenon007")</p>
 						if impressum != nil {
 							<p>
 								{ impressumText(impressum.Footer) }
@@ -87,7 +95,7 @@ templ errorPage(message, mail, code string, localizer *localization.SimpleLocali
 		}
 		if mail != "" {
 			<p>
-				@dialogLink("anubis-home", localizer.T("go_home")) { localizer.T("contact_webmaster") }
+				@dialogLink("anubis-home", localizer.T("go_home")) { " " } { localizer.T("contact_webmaster") } { " " }
 				@dialogLink("anubis-contact", mail)
 			</p>
 			<dialog class="cyber-dialog" id="anubis-contact" aria-labelledby="anubis-contact-title">

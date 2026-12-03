@@ -9,6 +9,7 @@
   --progress-bar-outline: 1px solid #598062;
   --progress-bar-fill: #b6ef93;
   --progress-bar-label: #102216;
+  --body-sans-font: Geist, system-ui, sans-serif;
   --body-title-font: var(--body-sans-font);
   --cyber-border: #355044;
 
@@ -16,12 +17,23 @@
   display: grid;
   place-items: center;
   min-height: 100vh;
+  width: 100%;
   height: auto;
   margin: 0;
   padding: clamp(0.75rem, 4vw, 2.5rem);
+  color: var(--text);
+  font-family: var(--body-sans-font);
   background:
     radial-gradient(ellipse at 50% 25%, #2b3c23, transparent 62%),
     var(--background);
+}
+
+.cyber-page a {
+  color: var(--link-foreground);
+}
+
+.cyber-panel .centered-div {
+  text-align: center;
 }
 
 .cyber-panel {
@@ -45,6 +57,7 @@
   align-items: center;
   margin: 0 0 1.25rem;
   font-size: clamp(1.5rem, 5vw, 2.25rem);
+  font-family: inherit;
   line-height: 1.15;
 }
 
@@ -66,10 +79,22 @@
 }
 
 .cyber-panel #progress {
+  display: none;
+  width: min(20rem, 90%);
   height: 0.65rem;
   border-radius: 0.25rem;
+  overflow: hidden;
+  margin: 1rem 0 2rem;
+  outline: var(--progress-bar-outline);
+  outline-offset: 2px;
   background: #223b35;
   vertical-align: middle;
+}
+
+.cyber-panel .bar-inner {
+  width: 0;
+  height: 100%;
+  background-color: var(--progress-bar-fill);
 }
 
 .cyber-panel details {
